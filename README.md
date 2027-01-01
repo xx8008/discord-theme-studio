@@ -2,6 +2,13 @@
 
 A lightweight, cross-platform (**Windows & Linux**) desktop visual theme builder and lossless `.theme.css` editor for **Equicord, Equibop, Vesktop, Vencord, and BetterDiscord** — built with **Tauri v2 (Rust), React, TypeScript, Vite, Tailwind CSS, and PostCSS**.
 
+## Download (No Coding Needed)
+
+Go to the [**Releases page**](https://github.com/xx8008/discord-theme-studio/releases/latest) and download the file for your computer:
+
+- **Windows:** download `Discord Theme Studio_0.1.0_x64-setup.exe` (recommended) or the `.msi` installer and run it.
+- **Linux:** download the `.deb` installer (Ubuntu/Debian/Mint) or the `.AppImage` (any distro — right-click → Properties → Allow executing as program, then double-click).
+
 ## Features
 - **1:1 Interactive Discord Clone (Visual Refresh)** — hover any region to see bound CSS variables, click to edit, switch between `Inspect` and `Interact` modes, and preview `Main Chat`, `Profile Popout`, `Settings Modal`, and `Context Menu` overlays.
 - **Lossless PostCSS AST Sync** — preserves `*//*` adjacent ASCII art banners, CRLF/LF line endings, quote styles, `@import` order, and inline comments byte-for-byte.
