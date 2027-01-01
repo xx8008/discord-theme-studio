@@ -92,7 +92,7 @@ export function buildPreviewStyles(
   );
   const fontPrimary = pick(
     'font.primary',
-    ['--font-primary', '--customfont'],
+    ['--font-primary', '--font-display', '--customfont'],
     "'Inter', 'Segoe UI', system-ui, sans-serif"
   );
 

@@ -71,4 +71,16 @@ describe('Color, WCAG contrast, presets, and store AST mutations', () => {
     expect(useThemeStore.getState().rawCss).not.toContain('--themeColor1');
     expect(useThemeStore.getState().rawCss).toContain('/* COLORS */');
   });
+
+  it('writes native Discord font tokens when applying a Google Font in standalone mode', () => {
+    const store = useThemeStore.getState();
+    store.newStandaloneTheme();
+    store.applyGoogleFont(GOOGLE_FONTS[1]); // Quicksand
+
+    const css = useThemeStore.getState().rawCss;
+    expect(css).toContain(GOOGLE_FONTS[1].importUrl);
+    expect(css).toContain("--font-primary: 'Quicksand', sans-serif;");
+    expect(css).toContain("--font-display: 'Quicksand', sans-serif;");
+    expect(css).toContain("--font-headline: 'Quicksand', sans-serif;");
+  });
 });

@@ -1,5 +1,6 @@
 import { useMemo, type CSSProperties } from 'react';
 import { useThemeStore } from '../../store/themeStore';
+import { useGoogleFontsLoader } from '../../hooks/useGoogleFontsLoader';
 import { buildPreviewStyles } from './previewStyles';
 import { mockCategories, mockServers } from './mockData';
 import { Titlebar } from './Titlebar';
@@ -23,6 +24,7 @@ export function DiscordClone() {
   const setSelectedRegion = useThemeStore((s) => s.setSelectedRegion);
 
   const bundle = useMemo(() => buildPreviewStyles(parsedTheme, studio), [parsedTheme, studio]);
+  useGoogleFontsLoader(parsedTheme);
 
   const activeServer = mockServers.find((s) => s.id === activeServerId) ?? mockServers[0];
   const allChannels = mockCategories.flatMap((c) => c.channels);

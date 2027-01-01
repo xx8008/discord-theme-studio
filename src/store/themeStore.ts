@@ -471,14 +471,39 @@ export const useThemeStore = create<ThemeStoreState>((set, get) => ({
     const source = get().rawCss;
     const parsed = get().parsedTheme;
     mutateAst(get, set, (handle) => {
-      const hasUrl = parsed.imports.some((i) => i.url === font.importUrl);
-      if (!hasUrl) {
-        addImport(handle.root, { url: font.importUrl, inlineComment: ` ${font.label} Font ` }, source);
+      const existingIdx = parsed.imports.findIndex((i) => i.url === font.importUrl);
+      if (existingIdx === -1) {
+        addImport(
+          handle.root,
+          { url: font.importUrl, inlineComment: ` ${font.label} Font ` },
+          source
+        );
+      } else if (parsed.imports[existingIdx].disabled) {
+        toggleImport(handle.root, existingIdx, false);
       }
-      const existingFontVar = parsed.variables.find((v) => v.semanticSlot === 'font.primary');
-      const targetProp = existingFontVar?.name ?? '--customFont';
-      const targetSelector = existingFontVar?.selector ?? parsed.variables[0]?.selector ?? ':root';
-      upsertDeclaration(handle, targetSelector, targetProp, `'${font.family}', ${font.fallback}`);
+
+      const stack = `'${font.family}', ${font.fallback}`;
+      const existingCustom = parsed.variables.find(
+        (v) => v.name.toLowerCase() === '--customfont'
+      );
+      const targetSelector =
+        existingCustom?.selector ??
+        parsed.variables.find((v) => v.semanticSlot === 'font.primary')?.selector ??
+        parsed.variables[0]?.selector ??
+        ':root';
+
+      if (existingCustom) {
+        // Community theme (e.g. Neutron) that reads --customFont via custom-font.css
+        upsertDeclaration(handle, targetSelector, existingCustom.name, stack);
+      } else {
+        // Native Discord Visual Refresh + legacy font tokens (works standalone with zero addons)
+        upsertDeclaration(handle, targetSelector, '--font-primary', stack);
+        upsertDeclaration(handle, targetSelector, '--font-display', stack);
+        upsertDeclaration(handle, targetSelector, '--font-headline', stack);
+        if (font.fallback === 'monospace') {
+          upsertDeclaration(handle, targetSelector, '--font-code', stack);
+        }
+      }
     });
   },
 
