@@ -1,6 +1,6 @@
 [package]
 name = "discord-theme-studio"
-version = "0.1.0"
+version = "0.1.1"
 description = "Visual Theme Builder & Lossless Editor for Equicord, Vesktop, Vencord, and BetterDiscord"
 edition = "2021"
 

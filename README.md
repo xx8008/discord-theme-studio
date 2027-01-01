@@ -6,7 +6,7 @@ A lightweight, cross-platform (**Windows & Linux**) desktop visual theme builder
 
 Go to the [**Releases page**](https://github.com/xx8008/discord-theme-studio/releases/latest) and download the file for your computer:
 
-- **Windows:** download `Discord Theme Studio_0.1.0_x64-setup.exe` (recommended) or the `.msi` installer and run it.
+- **Windows:** download the `x64-setup.exe` installer (recommended) or the `.msi` installer and run it.
 - **Linux:** download the `.deb` installer (Ubuntu/Debian/Mint) or the `.AppImage` (any distro — right-click → Properties → Allow executing as program, then double-click).
 
 ## Features
