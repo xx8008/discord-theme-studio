@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+  }
+}
+
+.dts-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.dts-scroll::-webkit-scrollbar-track {
+  background: var(--dts-scroll-track, transparent);
+}
+
+.dts-scroll::-webkit-scrollbar-thumb {
+  background: var(--dts-scroll-thumb, rgba(255, 255, 255, 0.2));
+  border-radius: 9999px;
+}
